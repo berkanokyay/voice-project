@@ -1,0 +1,14 @@
+ses: Dilara - Warm, Natural, Conversational (ElevenLabs Voice Library)
+model: Eleven v4
+dil: Turkish
+stability: orta
+similarity: varsayılan
+clone strength: 0
+audio effects: yok
+auto-tag: kapalı
+energetic etiketi: yok (düz metin)
+sleepy etiketi: [sleepy drowsy voice]
+seçilen üretim: Generation 1
+indirme formatı: MP3, 128 kbps, 44.1 kHz, mono
+üretim tarihi: 27.11.2026
+istisnalar (Generation 2 alınan cümleler vb.): yok

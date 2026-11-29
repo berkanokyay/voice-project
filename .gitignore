@@ -1,0 +1,13 @@
+# Ses dosyaları (büyük; ham kayıtlar Google Drive'da, işlenmişler scriptle yeniden üretilir)
+*.wav
+*.m4a
+*.mp3
+*.zip
+
+# Ara önbellek (mel-spektrogram, WavLM/wav2vec2 gömmeleri) — scriptler yeniden üretir
+features/cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

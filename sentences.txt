@@ -1,0 +1,45 @@
+s01	Kütüphanenin önündeki bankta iki kişi oturuyordu.
+s02	Toplantı saat üçte ikinci katta yapılacak.
+s03	Bu kitabı geçen ay bir arkadaşımdan ödünç aldım.
+s04	Otobüs durağı caddenin tam karşısında bulunuyor.
+s05	Pazartesi günü bankaya gidip hesabımı kontrol edeceğim.
+s06	Öğretmen ödevlerin cuma gününe kadar teslim edilmesini istedi.
+s07	Bahçedeki ağaçların yaprakları sonbaharda sararır.
+s08	Mutfaktaki dolabın üst rafında iki tabak var.
+s09	Şehrin merkezinde yeni bir müze açılmış.
+s10	Çarşamba günü hava parçalı bulutlu olacakmış.
+s11	Bu yolun sonunda küçük bir köprü göreceksiniz.
+s12	Annem pazardan domates, biber ve patlıcan aldı.
+s13	Raporun son halini herkese e-posta ile gönderdim.
+s14	Kırmızı arabanın sahibi apartmanın üçüncü katında oturuyor.
+s15	Gölün etrafında yürüyüş yapmak yaklaşık bir saat sürüyor.
+s16	Haritaya göre otel istasyonun hemen yanında.
+s17	Çocuklar okul bahçesinde top oynuyorlardı.
+s18	Masanın üzerindeki mektubu okudun mu?
+s19	Tren İstanbul'dan Ankara'ya dört buçuk saatte gidiyor.
+s20	Bu akşam yemekte mercimek çorbası var mı?
+s21	Kediler genellikle güneşli yerlerde uzanmayı sever.
+s22	Ödevimi bitirdikten sonra arkadaşlarımla buluşacağım.
+s23	Eczane köşedeki fırının yanında bulunuyor.
+s24	Geçen yaz ailemle birlikte Ege kıyılarını gezdik.
+s25	Bilgisayarın şarj kablosu çekmecenin içinde duruyor.
+s26	Hangi otobüs üniversiteye gidiyor, biliyor musunuz?
+s27	Dedem bahçesinde elma, armut ve kiraz yetiştiriyor.
+s28	Kargo paketiniz yarın öğleden sonra teslim edilecek.
+s29	Sınav sonuçları önümüzdeki hafta açıklanacak.
+s30	Duvardaki saat on dakika ileri gidiyor.
+s31	Pencereyi açarsan oda biraz serinler.
+s32	Müşteri hizmetleri hafta içi dokuzdan altıya kadar açık.
+s33	Marketten süt, ekmek ve yumurta almam gerekiyor.
+s34	Nehrin üzerinden küçük bir tekne geçti.
+s35	Şemsiyeni almayı unutma, öğleden sonra yağmur yağabilir.
+s36	Yeni açılan kafede çay ve simit satılıyor.
+s37	Ağabeyim geçen hafta yeni bir işe başladı.
+s38	Lütfen formu doldurup ikinci kattaki ofise bırakın.
+s39	Dağın eteğinde küçük ve sessiz bir köy var.
+s40	Telefonun ekranı çatladığı için tamir servisine götürdüm.
+
+# Klasör yapısı: <kaynak>/<konusmaci>/<durum>/<cumle_no>.<uzanti>
+# Örnek: dataset/aimodelvoices/ai_01/sleepy/12.wav  -> s12
+#        dataset/humanvoice/human_01/energetic/05.m4a -> s05
+# Durum klasörleri: energetic | sleepy
