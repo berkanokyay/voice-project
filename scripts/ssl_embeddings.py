@@ -39,8 +39,9 @@ PROC, RES, CACHE = ROOT / "dataset" / "processed", ROOT / "results", ROOT / "fea
 MODELS = {"wavlm": "microsoft/wavlm-base-plus", "w2v2": "facebook/wav2vec2-base"}
 
 
-def extract(model_key: str, variant: str, meta: pd.DataFrame) -> np.ndarray:
-    f = CACHE / f"ssl_{model_key}_{variant}.npy"
+def extract(model_key: str, variant: str, meta: pd.DataFrame, tag: str = "") -> np.ndarray:
+    """tag: farklı bir metadata için ayrı önbellek adı (ör. '_thorsten_extra')."""
+    f = CACHE / f"ssl_{model_key}_{variant}{tag}.npy"
     if f.exists():
         return np.load(f)
     from transformers import AutoFeatureExtractor, AutoModel

@@ -13,7 +13,7 @@ Adımlar (her dosya için):
 
 Kullanım:
   python scripts/preprocess.py                 # Thorsten neutral+sleepy, AI, insan
-  python scripts/preprocess.py --all-thorsten  # + amused/surprised/drunk/... (yan analiz)
+  python scripts/preprocess.py --thorsten-extra  # sadece amused/surprised/drunk/... (ayrı metadata)
 """
 from __future__ import annotations
 
@@ -128,7 +128,9 @@ def normalize(y: np.ndarray) -> tuple[np.ndarray, float, float]:
     return (y * 10 ** (gain / 20)).astype(np.float32), float(lufs), float(gain)
 
 
-def collect(all_thorsten: bool) -> list[dict]:
+def collect(thorsten_extra: bool) -> list[dict]:
+    """thorsten_extra=False: ana veri (Thorsten neutral+sleepy, AI, insan).
+    thorsten_extra=True : sadece Thorsten'in diğer duyguları (derecelendirme/yan analiz)."""
     items = []
     th = DATASET / "thorsten-emotional_v02"
     texts = {}
@@ -139,13 +141,15 @@ def collect(all_thorsten: bool) -> list[dict]:
                 texts[k] = v
     for emo_dir in sorted(p for p in th.iterdir() if p.is_dir()):
         emo = emo_dir.name
-        if emo not in THORSTEN_LABELS and not all_thorsten:
+        if (emo in THORSTEN_LABELS) == thorsten_extra:
             continue
         label = THORSTEN_LABELS.get(emo, emo)
         for f in sorted(emo_dir.glob("*.wav")):
             items.append(dict(src=f, source="thorsten", speaker="thorsten", language="de",
                               label=label, orig_label=emo, sentence_id=f.stem,
                               text=texts.get(f.stem, "")))
+    if thorsten_extra:
+        return items
 
     tr = {}
     with open(ROOT / "sentences.txt", encoding="utf-8") as fh:
@@ -187,18 +191,20 @@ def process(it: dict) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--all-thorsten", action="store_true",
-                    help="Thorsten'in diğer duygu klasörlerini de işle (etiket = duygu adı)")
+    ap.add_argument("--thorsten-extra", action="store_true",
+                    help="SADECE Thorsten'in diğer duygularını işle -> metadata_thorsten_extra.csv "
+                         "(ana metadata.csv değişmez)")
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 4)
     args = ap.parse_args()
 
-    items = collect(args.all_thorsten)
+    items = collect(args.thorsten_extra)
     print(f"{len(items)} dosya işlenecek -> {OUT}")
     with ThreadPoolExecutor(args.workers) as ex:
         rows = list(ex.map(process, items))
 
     OUT.mkdir(parents=True, exist_ok=True)
-    with open(OUT / "metadata.csv", "w", newline="", encoding="utf-8") as fh:
+    meta_name = "metadata_thorsten_extra.csv" if args.thorsten_extra else "metadata.csv"
+    with open(OUT / meta_name, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader(); w.writerows(rows)
 
@@ -215,7 +221,7 @@ def main():
               f"{np.nanmean([r['lufs_before'] for r in rs]):>7.1f} "
               f"{np.mean([r['norm_gain_db'] for r in rs]):>7.1f} "
               f"{sum(r['edge_clicks_removed'] for r in rs):>4}")
-    print(f"\nmetadata: {OUT / 'metadata.csv'}  ({len(rows)} satır)")
+    print(f"\nmetadata: {OUT / meta_name}  ({len(rows)} satır)")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,57 @@
+setup,features,spk_norm,emotion,mean_score,std_score,n,spearman_3level
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,False,amused,2.3619738764298277,2.6779138324492684,300,0.5168289069054144
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,False,angry,1.7424473560768023,2.109839999405016,300,0.5168289069054144
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,False,disgusted,49.397145708183814,21.5718669395384,300,0.5168289069054144
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,False,drunk,72.08419481407152,17.828716033407307,300,0.5168289069054144
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,False,neutral,4.142484450608902,4.5160352552845024,300,0.5168289069054144
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,False,sleepy,98.81957877511199,1.8457378963050268,300,0.5168289069054144
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,False,surprised,41.356922317909806,25.084435633881238,300,0.5168289069054144
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,False,whisper,96.2796623424794,4.227212270505676,299,0.5168289069054144
+B2: ana veri -> Thorsten görülmemiş duygular,wavlm,False,amused,0.8292603671939142,1.5114362538191242,300,
+B2: ana veri -> Thorsten görülmemiş duygular,wavlm,False,angry,0.7300422932828935,1.1366287545484217,300,
+B2: ana veri -> Thorsten görülmemiş duygular,wavlm,False,disgusted,37.403602333177744,22.68566779356727,300,
+B2: ana veri -> Thorsten görülmemiş duygular,wavlm,False,drunk,67.84388683232869,21.285068278449295,300,
+B2: ana veri -> Thorsten görülmemiş duygular,wavlm,False,surprised,30.6009429490254,27.063043722776715,300,
+B2: ana veri -> Thorsten görülmemiş duygular,wavlm,False,whisper,95.96399718507658,4.83039618332042,299,
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,True,amused,1.6388904492794676,1.7451314643392408,300,0.5496770293709485
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,True,angry,0.8259985774225902,0.9083234685036556,300,0.5496770293709485
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,True,disgusted,32.465997991723825,19.205312722894668,300,0.5496770293709485
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,True,drunk,52.61800173401886,20.793539405699153,300,0.5496770293709485
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,True,neutral,4.010574635290206,3.8616642016686353,300,0.5496770293709485
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,True,sleepy,95.88320862319924,4.793714436428334,300,0.5496770293709485
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,True,surprised,33.742378957674326,23.932432298173953,300,0.5496770293709485
+B1: AI+insan -> Thorsten (tüm duygular),wavlm,True,whisper,95.02452095268997,4.97925529161402,299,0.5496770293709485
+B2: ana veri -> Thorsten görülmemiş duygular,wavlm,True,amused,0.6640964472564437,1.10903981514537,300,
+B2: ana veri -> Thorsten görülmemiş duygular,wavlm,True,angry,0.45335435257169404,0.7347028793781324,300,
+B2: ana veri -> Thorsten görülmemiş duygular,wavlm,True,disgusted,29.948769910586748,20.84974788973602,300,
+B2: ana veri -> Thorsten görülmemiş duygular,wavlm,True,drunk,56.89759029131714,23.211886775619718,300,
+B2: ana veri -> Thorsten görülmemiş duygular,wavlm,True,surprised,28.190107006787894,25.936954630943507,300,
+B2: ana veri -> Thorsten görülmemiş duygular,wavlm,True,whisper,95.92974304268904,4.906867140390562,299,
+B1: AI+insan -> Thorsten (tüm duygular),classical,False,amused,9.203270704763062,8.278584786412475,300,0.49548772011128034
+B1: AI+insan -> Thorsten (tüm duygular),classical,False,angry,20.100987892814096,31.66865628900564,300,0.49548772011128034
+B1: AI+insan -> Thorsten (tüm duygular),classical,False,disgusted,34.834966123425005,21.647178278581784,300,0.49548772011128034
+B1: AI+insan -> Thorsten (tüm duygular),classical,False,drunk,38.15072867233877,28.048438052380313,300,0.49548772011128034
+B1: AI+insan -> Thorsten (tüm duygular),classical,False,neutral,13.682553133853768,10.8321717757632,300,0.49548772011128034
+B1: AI+insan -> Thorsten (tüm duygular),classical,False,sleepy,84.79490814195952,11.9165462226201,300,0.49548772011128034
+B1: AI+insan -> Thorsten (tüm duygular),classical,False,surprised,46.30003098868462,19.213106277180778,300,0.49548772011128034
+B1: AI+insan -> Thorsten (tüm duygular),classical,False,whisper,96.03593182471107,15.322878461391818,299,0.49548772011128034
+B2: ana veri -> Thorsten görülmemiş duygular,classical,False,amused,5.858383487495405,7.3349226087106425,300,
+B2: ana veri -> Thorsten görülmemiş duygular,classical,False,angry,1.9192006851709615,4.083393502285342,300,
+B2: ana veri -> Thorsten görülmemiş duygular,classical,False,disgusted,27.33583671719309,19.01737929637371,300,
+B2: ana veri -> Thorsten görülmemiş duygular,classical,False,drunk,41.50974481805048,23.35509349056051,300,
+B2: ana veri -> Thorsten görülmemiş duygular,classical,False,surprised,47.366973197786514,23.315137917992484,300,
+B2: ana veri -> Thorsten görülmemiş duygular,classical,False,whisper,97.0383729985083,13.010975878009214,299,
+B1: AI+insan -> Thorsten (tüm duygular),classical,True,amused,2.421331503048997,5.28241803847369,300,0.49658885685484305
+B1: AI+insan -> Thorsten (tüm duygular),classical,True,angry,1.8913343938396716,12.069249420222771,300,0.49658885685484305
+B1: AI+insan -> Thorsten (tüm duygular),classical,True,disgusted,17.329571779601658,17.94991900085078,300,0.49658885685484305
+B1: AI+insan -> Thorsten (tüm duygular),classical,True,drunk,22.8766758382768,23.284169031759795,300,0.49658885685484305
+B1: AI+insan -> Thorsten (tüm duygular),classical,True,neutral,18.044902990560686,17.442771055073333,300,0.49658885685484305
+B1: AI+insan -> Thorsten (tüm duygular),classical,True,sleepy,83.32803502117527,14.725896043118508,300,0.49658885685484305
+B1: AI+insan -> Thorsten (tüm duygular),classical,True,surprised,60.50383263733922,25.120199692803418,300,0.49658885685484305
+B1: AI+insan -> Thorsten (tüm duygular),classical,True,whisper,82.24884648552751,32.9857592229536,299,0.49658885685484305
+B2: ana veri -> Thorsten görülmemiş duygular,classical,True,amused,1.2764594501197302,3.5638108457086872,300,
+B2: ana veri -> Thorsten görülmemiş duygular,classical,True,angry,2.3884736473994455,13.833524895890545,300,
+B2: ana veri -> Thorsten görülmemiş duygular,classical,True,disgusted,13.29700028822223,16.01558517180053,300,
+B2: ana veri -> Thorsten görülmemiş duygular,classical,True,drunk,26.577604004990718,24.68743763507129,300,
+B2: ana veri -> Thorsten görülmemiş duygular,classical,True,surprised,52.071597330978406,27.592865211655486,300,
+B2: ana veri -> Thorsten görülmemiş duygular,classical,True,whisper,83.97509430664991,33.16276180808763,299,

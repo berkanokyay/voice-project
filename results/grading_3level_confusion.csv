@@ -1,0 +1,7 @@
+features,true,pred_canli,pred_notr,pred_uykulu
+wavlm,canlı,598,2,0
+wavlm,nötr,2,298,0
+wavlm,uykulu,0,0,300
+classical,canlı,595,4,1
+classical,nötr,2,298,0
+classical,uykulu,1,1,298
