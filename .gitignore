@@ -11,3 +11,7 @@ features/cache/
 __pycache__/
 *.pyc
 .venv/
+
+# Demo: eğitilmiş son modeller (train_final.py yeniden üretir) ve çalışma logu
+models/
+results/app_log.txt
