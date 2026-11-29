@@ -1,0 +1,11 @@
+exp,variant,norm,model,seed,train,test,n_test,acc,f1,auc,epochs
+LOSO,normalized,utt,CNN-mel,0,others,ai_01,80,1.0,1.0,1.0,20
+LOSO,normalized,utt,CNN-mel,0,others,ai_02,80,1.0,1.0,1.0,20
+LOSO,normalized,utt,CNN-mel,0,others,ai_03,80,1.0,1.0,1.0,20
+LOSO,normalized,utt,CNN-mel,0,others,ai_04,80,1.0,1.0,1.0,20
+LOSO,normalized,utt,CNN-mel,0,others,ai_05,80,1.0,1.0,1.0,20
+LOSO,normalized,utt,CNN-mel,0,others,human_01,80,0.5125,0.3605246976839517,0.999375,20
+LOSO,normalized,utt,CNN-mel,0,others,thorsten,600,0.7733333333333333,0.7610569715142428,0.9913444444444446,20
+transfer,normalized,utt,CNN-mel,0,thorsten,human_01,80,0.7125,0.6865951285981945,1.0,20
+transfer,normalized,utt,CNN-mel,0,ai,human_01,80,0.5125,0.3605246976839517,0.9890625000000001,20
+transfer,normalized,utt,CNN-mel,0,thorsten+ai,human_01,80,0.5125,0.3605246976839517,0.999375,20

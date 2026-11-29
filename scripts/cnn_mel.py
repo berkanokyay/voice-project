@@ -1,8 +1,9 @@
 """
 Derin öğrenme 1: log-mel spektrogram üzerinde küçük CNN (sıfırdan eğitim, CPU).
 
-- Girdi: 64 bantlı log-mel (25 ms pencere, 10 ms adım), her kayıt kendi içinde
-  bant başına ortalama/varyans normalize (kanal/mikrofon etkisini azaltır).
+- Girdi: 64 bantlı log-mel (25 ms pencere, 10 ms adım), bant başına normalize:
+    --norm utt : her kayıt kendi içinde (varsayılan)
+    --norm spk : her konuşmacı kendi tüm kayıtlarının istatistiğiyle
 - Eğitim: rastgele 3 s kesitler + SpecAugment (zaman/frekans maskeleme).
   Kesit kullanıldığı için model "toplam süre" ipucunu kullanamaz.
 - Test: kaydın tamamı (global ortalama havuzlama sayesinde değişken uzunluk olur).
@@ -16,8 +17,8 @@ Deneyler
 Kullanım:
   python scripts/cnn_mel.py                       # normalized, loso + transfer
   python scripts/cnn_mel.py --variant trimmed
-  python scripts/cnn_mel.py --epochs 30 --seeds 0 1 2
-Çıktı: results/cnn_results_<variant>.csv
+  python scripts/cnn_mel.py --norm spk --epochs 20 --seeds 0 1 2
+Çıktı: results/cnn_results_<variant>_<norm>.csv  (tekrar çalıştırmada yeni seed'ler eklenir)
 """
 from __future__ import annotations
 
@@ -37,23 +38,42 @@ PROC, RES, CACHE = ROOT / "dataset" / "processed", ROOT / "results", ROOT / "fea
 SR, N_MELS, CROP = 16000, 64, 300          # 300 kare = 3 s
 
 
-def load_mels(variant: str, meta: pd.DataFrame) -> list[np.ndarray]:
-    f = CACHE / f"mel_{variant}.npz"
+def load_raw_mels(variant: str, meta: pd.DataFrame) -> list[np.ndarray]:
+    """Normalize edilmemiş log-mel'ler (önbellekli)."""
+    f = CACHE / f"mel_raw_{variant}.npz"
     if f.exists():
-        d = np.load(f, allow_pickle=True)
-        return list(d["mels"])
+        return list(np.load(f, allow_pickle=True)["mels"])
     mels = []
     for p in meta.path:
         y, _ = librosa.load(PROC / variant / p, sr=SR)
         m = librosa.feature.melspectrogram(y=y, sr=SR, n_fft=400, hop_length=160, n_mels=N_MELS)
-        m = np.log(m + 1e-6)
-        m = (m - m.mean(1, keepdims=True)) / (m.std(1, keepdims=True) + 1e-5)
-        mels.append(m.astype(np.float32))
+        mels.append(np.log(m + 1e-6).astype(np.float32))
     CACHE.mkdir(parents=True, exist_ok=True)
     arr = np.empty(len(mels), dtype=object)
     arr[:] = mels
     np.savez(f, mels=arr)
     return mels
+
+
+def normalize_mels(mels: list[np.ndarray], speakers: np.ndarray, mode: str) -> list[np.ndarray]:
+    """
+    utt : her kayıt kendi içinde bant başına z-skor. Kanal etkisini siler ama kaydın
+          genel spektral eğimi/seviyesi gibi durum ipuçlarını da siler.
+    spk : her konuşmacının TÜM kayıtlarının istatistiği ile bant başına z-skor.
+          Konuşmacı/kanal farkı gider, aynı konuşmacının energetic-sleepy farkı kalır.
+          Test konuşmacısının etiketsiz kayıtlarını kullanır (klasik ML'deki spk_norm ile aynı).
+    """
+    if mode == "utt":
+        return [((m - m.mean(1, keepdims=True)) / (m.std(1, keepdims=True) + 1e-5)).astype(np.float32)
+                for m in mels]
+    out = list(mels)
+    for s in np.unique(speakers):
+        idx = np.where(speakers == s)[0]
+        cat = np.concatenate([mels[i] for i in idx], axis=1)
+        mu, sd = cat.mean(1, keepdims=True), cat.std(1, keepdims=True) + 1e-5
+        for i in idx:
+            out[i] = ((mels[i] - mu) / sd).astype(np.float32)
+    return out
 
 
 class CNN(nn.Module):
@@ -121,40 +141,58 @@ def main():
     ap.add_argument("--epochs", type=int, default=25)
     ap.add_argument("--seeds", type=int, nargs="+", default=[0])
     ap.add_argument("--exp", nargs="+", default=["loso", "transfer"])
+    ap.add_argument("--norm", default="utt", choices=["utt", "spk"],
+                    help="utt: kayıt başına normalizasyon, spk: konuşmacı başına normalizasyon")
     a = ap.parse_args()
     torch.set_num_threads(8)
 
     meta = pd.read_csv(PROC / "metadata.csv")
-    mels = load_mels(a.variant, meta)
+    mels = normalize_mels(load_raw_mels(a.variant, meta), meta.speaker.to_numpy(), a.norm)
     allidx = np.arange(len(meta))
     jobs = []
     if "loso" in a.exp:
         for s in sorted(meta.speaker.unique()):
             jobs.append(("LOSO", "others", s, allidx[meta.speaker != s], allidx[meta.speaker == s]))
     if "transfer" in a.exp:
+        # not: thorsten+ai -> human_01, LOSO'daki human_01 katıyla aynı eğitim kümesi;
+        # tekrar eğitmek yerine o sonuç kopyalanır (loso çalıştırıldıysa)
         te = allidx[meta.speaker == "human_01"]
-        for name, m in (("thorsten", meta.source == "thorsten"), ("ai", meta.source == "ai"),
-                        ("thorsten+ai", meta.source != "human")):
+        pairs = [("thorsten", meta.source == "thorsten"), ("ai", meta.source == "ai")]
+        if "loso" not in a.exp:
+            pairs.append(("thorsten+ai", meta.source != "human"))
+        for name, m in pairs:
             jobs.append(("transfer", name, "human_01", allidx[m], te))
 
-    rows = []
     RES.mkdir(exist_ok=True)
-    out = RES / f"cnn_results_{a.variant}.csv"
+    out = RES / f"cnn_results_{a.variant}_{a.norm}.csv"
+    old = pd.read_csv(out) if out.exists() else pd.DataFrame()
+    rows = []
+
+    def save():
+        df = pd.concat([old, pd.DataFrame(rows)], ignore_index=True)
+        df = df.drop_duplicates(["exp", "train", "test", "seed"], keep="last")
+        df.to_csv(out, index=False)
+        return df
+
     for seed in a.seeds:
         for exp, trn, tst, tr, te in jobs:
             t0 = time.time()
             r = train_eval(mels, meta, tr, te, a.epochs, seed)
-            rows.append(dict(exp=exp, variant=a.variant, model="CNN-mel", seed=seed, train=trn, test=tst, **r))
-            print(f"[seed {seed}] {exp:8s} train={trn:12s} test={tst:9s} acc={r['acc']:.3f} "
+            base = dict(variant=a.variant, norm=a.norm, model="CNN-mel", seed=seed, epochs=a.epochs, **r)
+            rows.append(dict(exp=exp, train=trn, test=tst, **base))
+            if exp == "LOSO" and tst == "human_01" and "transfer" in a.exp:
+                rows.append(dict(exp="transfer", train="thorsten+ai", test="human_01", **base))
+            print(f"[{a.norm} seed {seed}] {exp:8s} train={trn:12s} test={tst:9s} acc={r['acc']:.3f} "
                   f"auc={r['auc']:.3f}  ({time.time() - t0:.0f} s)", flush=True)
-            pd.DataFrame(rows).to_csv(out, index=False)
+            save()
 
-    res = pd.DataFrame(rows)
-    print("\nOrtalama (seed'ler üzerinden):")
-    print(res.groupby(["exp", "train", "test"])[["acc", "auc"]].mean().round(3).to_string())
+    res = save()
+    print(f"\nOrtalama ± std ({res.seed.nunique()} seed):")
+    print(res.groupby(["exp", "train", "test"])[["acc", "auc"]].agg(["mean", "std"]).round(3).to_string())
     lo = res[res.exp == "LOSO"]
     if len(lo):
-        print(f"\nLOSO ortalama doğruluk: {lo.acc.mean():.3f}")
+        per_seed = lo.groupby("seed").acc.mean()
+        print(f"\nLOSO ortalama doğruluk: {per_seed.mean():.3f} ± {per_seed.std() if len(per_seed) > 1 else 0:.3f}")
     print(f"Sonuçlar: {out}")
 
 
