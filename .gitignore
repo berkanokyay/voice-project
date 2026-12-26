@@ -15,3 +15,6 @@ __pycache__/
 # Demo: eğitilmiş son modeller (train_final.py yeniden üretir) ve çalışma logu
 models/
 results/app_log.txt
+
+# Çalışma logları (yerel klasör yolları içeriyor; sonuçlar CSV dosyalarında)
+results/*.txt
