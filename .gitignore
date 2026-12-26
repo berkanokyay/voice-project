@@ -18,3 +18,8 @@ results/app_log.txt
 
 # Çalışma logları (yerel klasör yolları içeriyor; sonuçlar CSV dosyalarında)
 results/*.txt
+
+# Depoya konmayanlar: poster ve başkasına ait veri seti dosyaları
+poster/
+scripts/poster_assets.py
+dataset/thorsten-emotional_v02/

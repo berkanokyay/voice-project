@@ -2,8 +2,6 @@
 
 Birkaç saniyelik konuşmadan kişinin **enerjik** mi **yorgun/uykulu** mu olduğunu tahmin eden bir sistem. Projede klasik makine öğrenmesi ve derin öğrenme yöntemleri karşılaştırılıyor, sonuç da yerel çalışan bir demo arayüzüyle sunuluyor.
 
-![Arayüz](poster/vitrin.png)
-
 ## Veri seti (1080 kayıt, 7 konuşmacı)
 
 | Kaynak | Dil | Konuşmacı | Kayıt |
@@ -18,8 +16,6 @@ Türkçe kayıtların hepsinde aynı 40 cümle ([sentences.txt](sentences.txt)) 
 
 ## Yöntem
 
-![Akış şeması](poster/akis_semasi.png)
-
 1. **Ön işleme:** 16 kHz mono, sessizlik ve tık kırpma, -23 LUFS ses seviyesi normalizasyonu ([preprocess.py](scripts/preprocess.py))
 2. **Klasik öğrenme:** openSMILE eGeMAPS + MFCC + prozodi (143 özellik) → LogReg, SVM, Random Forest, XGBoost ([extract_features.py](scripts/extract_features.py), [classical_ml.py](scripts/classical_ml.py))
 3. **Derin öğrenme:** log-mel CNN (sıfırdan eğitim) ve dondurulmuş WavLM / wav2vec2 gömmeleri + sınıflandırıcı ([cnn_mel.py](scripts/cnn_mel.py), [ssl_embeddings.py](scripts/ssl_embeddings.py))
@@ -27,8 +23,6 @@ Türkçe kayıtların hepsinde aynı 40 cümle ([sentences.txt](sentences.txt)) 
 5. **Derecelendirme:** 0–100 yorgunluk skoru, görülmemiş duygularda skor sırası, Thorsten ile 3 seviyeli model ([grading.py](scripts/grading.py))
 
 ## Sonuçlar
-
-![Performans](poster/performans.png)
 
 | Yöntem | Görülmemiş konuşmacı (LOSO ort.) | Gerçek insan testi |
 |---|---|---|
@@ -77,7 +71,6 @@ python scripts/classical_ml.py
 python scripts/cnn_mel.py --epochs 20                 # ~1 saat (CPU)
 python scripts/preprocess.py --thorsten-extra
 python scripts/grading.py
-python scripts/poster_assets.py                       # poster görselleri
 ```
 
 ## Klasör yapısı
@@ -88,6 +81,5 @@ scripts/                ön işleme, özellik çıkarma, deneyler, model eğitim
 dataset/                ses dosyaları (depoda yok), metadata ve AI ses notları
 features/               çıkarılmış özellikler (CSV)
 results/                deney sonuçları (CSV)
-poster/                 poster görselleri ve metinleri
 sentences.txt           kayıtlarda okunan 40 Türkçe cümle
 ```
